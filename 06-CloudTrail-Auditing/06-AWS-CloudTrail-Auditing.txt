@@ -1,0 +1,31 @@
+# AWS CloudTrail Auditing and Event Investigation
+
+## 1. Overview
+In this stage of my AWS project, I explored AWS CloudTrail to understand how account activities and actions performed within AWS are recorded.
+
+## 2. CloudTrail Event History
+I opened CloudTrail and accessed the Event History section.
+
+Event History allowed me to review recorded AWS management events and investigate activities performed within my AWS account.
+
+## 3. Investigating an EC2 Event
+I searched for and opened the `RunInstances` event, which records an EC2 instance launch action.
+
+I examined the event details, including the user identity information and the type of identity used to perform the action.
+
+## 4. Understanding User Identity
+The event showed that the identity type was `AssumedRole`.
+
+I also examined the session issuer information, which identified the role as `AccountFullAccessRole`.
+
+This helped me understand how CloudTrail records actions performed using assumed IAM roles and temporary credentials.
+
+The event was associated with launching my EC2 instance.
+
+## 5. What I Learned
+I learned how CloudTrail Event History can be used to review AWS account activity, investigate management events and identify which IAM identity performed an action.
+
+This demonstrated the importance of audit logs when monitoring account activity and investigating security-related events.
+
+## 6. Limitations
+I inspected the EC2 launch event but did not locate all the IAM role creation and policy attachment events during my investigation. I have therefore only documented the events I successfully examined.
