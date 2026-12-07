@@ -1,0 +1,61 @@
+# AWS S3 and CloudFront Website Setup
+
+**Project:** Secure Cloud-Hosted Website on AWS  
+**Date:** December 2026
+
+## 1. Amazon S3 Bucket Creation
+
+I created an Amazon S3 bucket in the Europe (Stockholm) region.
+
+I kept the bucket private by leaving all four Block Public Access settings enabled. I also kept ACLs disabled and used bucket owner enforced object ownership.
+
+## 2. Bucket Configuration
+
+I reviewed the bucket settings and used the following configuration:
+
+- Storage class: S3 Standard
+- Default encryption: SSE-S3 (Amazon S3 managed keys)
+- Versioning: Disabled
+- Object Lock: Disabled
+- Block Public Access: Enabled
+
+## 3. Website Files
+
+I prepared two files for my website:
+
+- `index.html`
+- `style.css`
+
+I uploaded both files to my S3 bucket and checked that they were present.
+
+## 4. CloudFront Distribution
+
+I created a CloudFront distribution named `zba-secure-website-cdn` to deliver my website content.
+
+I selected my S3 bucket as the origin and configured Origin Access Control (OAC) to allow CloudFront to access the private S3 bucket.
+
+I also configured `index.html` as the default root object.
+
+I kept AWS WAF disabled to avoid the additional estimated cost shown during setup.
+
+## 5. Bucket Permissions
+
+I checked the S3 bucket policy and confirmed that it allowed the CloudFront service to retrieve objects using `s3:GetObject`.
+
+The policy included a condition restricting access to my specific CloudFront distribution.
+
+I kept S3 Block Public Access enabled rather than making the bucket publicly accessible.
+
+## 6. Testing
+
+After CloudFront finished deploying, I opened the CloudFront distribution domain in my browser.
+
+I confirmed that my website loaded successfully.
+
+## 7. What I Learned
+
+Through this exercise, I learned how Amazon S3 stores website files and how CloudFront delivers content to visitors.
+
+I also learned how Origin Access Control allows CloudFront to access a private S3 bucket without making the bucket publicly accessible.
+
+This exercise helped me understand the importance of securing cloud storage while still making website content available to users.
