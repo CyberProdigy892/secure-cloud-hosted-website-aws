@@ -87,17 +87,44 @@ This project helped me develop practical knowledge of:
 ## AWS Architecture
 
 ```mermaid
-flowchart TD
-    A[Website Visitor] --> B[CloudFront]
-    B --> C[Private S3 Bucket]
 
-    D[IAM Security] --> E[EC2 Linux Server]
-    E --> C
+flowchart TB
+    V["Website Visitor"]
+    CF["Amazon CloudFront"]
+    OAC["Origin Access Control (OAC)"]
+    S3["Private Amazon S3 Bucket<br/>index.html and style.css"]
 
-    E --> F[CloudWatch Monitoring]
-    F --> G[SNS Email Alerts]
+    V --> CF
+    CF --> OAC
+    OAC --> S3
 
-    H[CloudTrail Auditing]
+    subgraph IAM["Identity and Access Management"]
+        MFA["Root Account MFA"]
+        ROLE["ZBA-EC2-S3-ReadOnly-Role"]
+        POLICY["ZBA-S3-ReadOnly-Policy"]
+        ROLE --> POLICY
+    end
+
+    EC2["Amazon EC2<br/>Amazon Linux 2023"]
+
+    ROLE -. "Attached to instance" .-> EC2
+    EC2 -->|"List and download objects"| S3
+
+    subgraph MON["Monitoring and Alerts"]
+        CW["Amazon CloudWatch<br/>Dashboard and CPU Alarm"]
+        SNS["Amazon SNS<br/>Email Notifications"]
+        CW --> SNS
+    end
+
+    EC2 -. "CPU and network metrics" .-> CW
+
+    subgraph AUDIT["Security Auditing"]
+        CT["AWS CloudTrail<br/>Management Event History"]
+    end
+
+    AWS["AWS Account Management Activity"]
+    AWS --> CT
+
 ```
 
 
