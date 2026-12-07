@@ -1,0 +1,42 @@
+# AWS CloudWatch Monitoring and Alerts
+
+## 1. Overview
+In this stage of my AWS project, I used Amazon CloudWatch to monitor my EC2 server and configure an alert for high CPU usage.
+
+## 2. CloudWatch Dashboard
+I created a custom dashboard named `ZBA-AWS-Monitoring-Dashboard`.
+
+The dashboard contains three monitoring widgets:
+
+- CPU Utilization
+- Network In
+- Network Out
+
+These metrics help monitor the server's resource usage and network activity.
+
+## 3. CPU Alarm Configuration
+I created an alarm named `ZBA-EC2-High-CPU-Alarm`.
+
+The alarm was configured with the following settings:
+
+- Metric: CPU Utilization
+- Statistic: Average
+- Threshold: Greater than 70%
+- Evaluation period: 5 minutes
+
+The purpose of this alarm is to detect high CPU usage on my EC2 instance.
+
+## 4. Email Notifications
+I created an Amazon SNS topic named `ZBA-EC2-CPU-Alerts` and confirmed the email subscription.
+
+This allows CloudWatch to send an email notification when the alarm enters its configured alarm state.
+
+## 5. Testing and Results
+The alarm displayed an **Insufficient data** state when my EC2 instance was stopped. This was expected because the instance was not producing new CPU metrics.
+
+I did not restart the instance to generate artificial test data, so the high CPU alarm was configured but not fully tested.
+
+## 6. What I Learned
+I learned how to use CloudWatch dashboards to monitor AWS resources, configure CPU alarms and connect alarms to SNS email notifications.
+
+This helped me understand how AWS monitoring and alerting can be used to identify potential performance issues.
