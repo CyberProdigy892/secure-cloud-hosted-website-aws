@@ -1,0 +1,146 @@
+# Secure Cloud-Hosted Website on AWS
+**Final Project Report**
+
+**Project Date:** December 2026
+
+## 1. Project Overview
+
+I completed this beginner-level AWS cloud project to gain practical experience with cloud computing, infrastructure management, security and monitoring.
+
+The main objective was to host a website securely using Amazon S3 and CloudFront, configure access permissions using IAM, deploy and manage a Linux EC2 server, and explore AWS monitoring and auditing services.
+
+This project allowed me to apply concepts learned through AWS Cloud Practitioner Essentials and develop practical experience using the AWS Management Console and AWS CLI.
+
+## 2. AWS Services Used
+
+The following AWS services were used:
+
+- **Amazon S3:** Stored the website files in a private S3 bucket.
+- **Amazon CloudFront:** Distributed website content through a CloudFront distribution.
+- **AWS IAM:** Managed permissions and created a read-only role for EC2.
+- **Amazon EC2:** Deployed an Amazon Linux 2023 virtual server.
+- **Amazon EBS:** Provided storage for the EC2 instance.
+- **Amazon CloudWatch:** Created a monitoring dashboard and CPU alarm.
+- **Amazon SNS:** Configured email notifications for the CloudWatch alarm.
+- **AWS CloudTrail:** Investigated account activity and EC2 management events.
+
+## 3. Website Hosting – S3 and CloudFront
+
+I created a private S3 bucket named `zba-secure-website-2026-1202` in the Europe (Stockholm) region.
+
+I uploaded the website files, including `index.html` and `style.css`.
+
+The bucket was configured with Block Public Access enabled, ACLs disabled and default server-side encryption using SSE-S3.
+
+I then created a CloudFront distribution named `zba-secure-website-cdn` using the S3 bucket as its origin.
+
+Origin Access Control (OAC) was configured so CloudFront could retrieve website content without making the S3 bucket publicly accessible.
+
+I also configured the default root object as `index.html` and updated the S3 bucket policy to allow the CloudFront distribution to retrieve objects.
+
+I tested the website through its CloudFront domain and confirmed that it loaded successfully.
+
+## 4. Identity and Access Management – IAM
+
+I created a customer-managed IAM policy named `ZBA-S3-ReadOnly-Policy`.
+
+The policy allowed two S3 actions:
+
+- `s3:ListBucket`
+- `s3:GetObject`
+
+I then created an IAM role named `ZBA-EC2-S3-ReadOnly-Role`, allowing the EC2 service to assume the role.
+
+I attached the read-only policy to the role and associated it with my EC2 instance.
+
+Using the AWS CLI, I verified the identity through `aws sts get-caller-identity`.
+
+I also tested S3 access from EC2. Listing and downloading objects were successful, while an upload attempt returned AccessDenied because the role did not have upload permissions.
+
+This demonstrated the principle of least privilege.
+
+## 5. EC2 Linux Server
+
+I launched an EC2 instance named `ZBA-Linux-Server` using Amazon Linux 2023 and the `t3.micro` instance type.
+
+The instance was configured with:
+
+- 2 vCPUs
+- 1 GiB RAM
+- 8 GiB gp3 EBS storage
+- An IAM read-only role
+- A dedicated security group
+
+SSH access was restricted to my own IP address, with an additional AWS-managed prefix list rule for EC2 Instance Connect.
+
+I connected to the server using EC2 Instance Connect and practised Linux commands to check the logged-in user, working directory, operating system, memory and disk usage.
+
+I also used AWS CLI commands to verify the IAM role and access my private S3 bucket.
+
+After completing the exercises, I stopped the instance to reduce ongoing compute costs.
+
+## 6. Monitoring – CloudWatch and SNS
+
+I created a CloudWatch dashboard named `ZBA-AWS-Monitoring-Dashboard`.
+
+It included three monitoring widgets:
+
+- CPU Utilization
+- Network In
+- Network Out
+
+I also created a CPU alarm named `ZBA-EC2-High-CPU-Alarm`, configured to trigger when average CPU utilisation exceeded 70% over a five-minute period.
+
+To receive notifications, I created an SNS topic named `ZBA-EC2-CPU-Alerts` and confirmed the email subscription.
+
+The alarm displayed Insufficient data when the EC2 instance was stopped. The configuration was completed, but the high CPU alert was not fully tested.
+
+## 7. Auditing – CloudTrail
+
+I explored AWS CloudTrail Event History to understand how AWS records account activities.
+
+I investigated the `RunInstances` event associated with launching my EC2 instance.
+
+The event showed an assumed-role identity, with `AccountFullAccessRole` identified as the session issuer.
+
+This helped me understand how CloudTrail records the identity associated with AWS management actions and how event history can support security investigations.
+
+## 8. Account Security and Cost Management
+
+I added a recovery email address and enabled multi-factor authentication (MFA) on my AWS account.
+
+I also created a monthly AWS budget of $5 USD to monitor potential spending.
+
+The budget provides alerts and does not automatically stop services or prevent additional charges.
+
+I considered service costs when making project decisions. For example, I did not enable AWS WAF because the estimated cost displayed during setup was not suitable for my initial budget.
+
+## 9. Challenges and Practical Learning
+
+During this project, I gained experience troubleshooting AWS configuration and access issues.
+
+I encountered an SSH connection problem while accessing EC2 and worked through the security group configuration to establish a successful connection.
+
+I also tested IAM permissions and received an AccessDenied response when attempting an S3 upload. This helped me understand how restrictive permissions prevent unauthorised actions.
+
+I learned how different AWS services work together and how security, monitoring and cost management are important when deploying cloud resources.
+
+## 10. Future Improvements
+
+There are several areas I would like to explore further:
+
+- Configure AWS WAF when the project budget allows.
+- Test CloudWatch alarms using controlled CPU activity.
+- Explore additional AWS security services.
+- Learn more about AWS networking and VPC configuration.
+- Develop further cloud projects using AWS CLI and automation.
+
+## 11. Conclusion
+
+This project gave me valuable hands-on experience with AWS and helped me understand how cloud infrastructure can be configured, secured, monitored and audited.
+
+I successfully hosted a website using a private S3 bucket and CloudFront, implemented IAM read-only access for EC2, deployed and tested a Linux server, configured CloudWatch monitoring and explored CloudTrail auditing.
+
+The project strengthened my understanding of fundamental cloud computing and cybersecurity concepts and provided a practical foundation for further learning in cloud computing and IT security.
+
+**Project status:** Completed – Beginner AWS Portfolio Project.
