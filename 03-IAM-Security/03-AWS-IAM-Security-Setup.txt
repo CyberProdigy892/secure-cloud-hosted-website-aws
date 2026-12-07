@@ -1,0 +1,67 @@
+# AWS IAM Security Setup
+
+**Project:** Secure Cloud-Hosted Website on AWS  
+**Date:** December 2026
+
+## 1. Introduction to IAM
+
+I used AWS Identity and Access Management (IAM) to control permissions and manage access to my AWS resources.
+
+The aim was to give my EC2 instance only the permissions it needed to access my S3 bucket.
+
+## 2. Creating a Custom IAM Policy
+
+I created a customer-managed policy named `ZBA-S3-ReadOnly-Policy`.
+
+This policy allowed the following actions on my S3 bucket:
+
+- `s3:ListBucket` – Allows listing the contents of the bucket.
+- `s3:GetObject` – Allows reading or downloading objects.
+
+I did not include upload or delete permissions in this policy.
+
+## 3. Creating an EC2 IAM Role
+
+I created an IAM role named `ZBA-EC2-S3-ReadOnly-Role`.
+
+I selected EC2 as the trusted AWS service and attached my custom S3 read-only policy to the role.
+
+## 4. Trust Relationship
+
+I reviewed the role's trust relationship and confirmed that the EC2 service was allowed to assume the role using `sts:AssumeRole`.
+
+This allowed my EC2 instance to obtain temporary security credentials without requiring permanent access keys.
+
+## 5. Attaching the Role to EC2
+
+I attached `ZBA-EC2-S3-ReadOnly-Role` to my Linux EC2 instance.
+
+I then connected to the instance and used the AWS CLI to verify its identity with:
+
+`aws sts get-caller-identity`
+
+The output confirmed that the instance was using my intended IAM role.
+
+## 6. Testing IAM Permissions
+
+I performed practical tests from my EC2 instance.
+
+**Successful tests:**
+
+- Listed the contents of my S3 bucket using `aws s3 ls`.
+- Downloaded `index.html` from S3 successfully.
+
+**Restricted action:**
+
+- Attempted to upload a test file to S3 using `aws s3 cp`.
+- AWS returned `AccessDenied` because the role did not have `s3:PutObject` permission.
+
+I also used an S3 delete dry-run command to preview a deletion operation. This was a simulation and did not delete the actual website file.
+
+## 7. What I Learned
+
+This exercise helped me understand how IAM policies and roles control access to AWS resources.
+
+I learned about customer-managed policies, trust relationships, temporary credentials and the principle of least privilege.
+
+I also gained practical experience testing permissions using the AWS CLI.
