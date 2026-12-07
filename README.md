@@ -84,6 +84,25 @@ This project helped me develop practical knowledge of:
 - Explore AWS networking and VPC security.
 - Develop additional AWS automation projects.
 
+## AWS Architecture
+
+```mermaid
+flowchart TD
+    A[Website Visitor] --> B[CloudFront]
+    B --> C[Private S3 Bucket]
+
+    D[IAM Security] --> E[EC2 Linux Server]
+    E --> C
+
+    E --> F[CloudWatch Monitoring]
+    F --> G[SNS Email Alerts]
+
+    H[CloudTrail Auditing]
+```
+
+
+
+
 ## Project Status
 
 Completed – Beginner AWS Portfolio Project.
