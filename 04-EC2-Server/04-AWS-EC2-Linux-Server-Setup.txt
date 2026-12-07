@@ -1,0 +1,57 @@
+# AWS EC2 Linux Server Setup
+
+**Project:** Secure Cloud-Hosted Website on AWS  
+**Date:** December 2026
+
+## 1. Creating an EC2 Instance
+
+I created an Amazon EC2 instance named `ZBA-Linux-Server` in the Europe (Stockholm) region.
+
+I selected Amazon Linux 2023 as the operating system and chose the `t3.micro` instance type, which provides 2 vCPUs and 1 GiB of memory.
+
+## 2. Instance Configuration
+
+During setup, I configured the following:
+
+- Instance type: t3.micro
+- Operating system: Amazon Linux 2023
+- Storage: 8 GiB gp3 EBS volume
+- Key pair: ZBA-EC2-Key
+- Security group: ZBA-EC2-Security-Group
+- IAM role: ZBA-EC2-S3-ReadOnly-Role
+
+## 3. Network Security
+
+I configured the security group to allow SSH connections through TCP port 22.
+
+I restricted SSH access to my own IP address and added the AWS-managed EC2 Instance Connect prefix list to allow browser-based connections.
+
+## 4. Connecting to Linux
+
+I successfully connected to my EC2 instance using EC2 Instance Connect.
+
+After connecting, I used the following Linux commands:
+
+- `whoami` – Checked the current username.
+- `pwd` – Displayed the current working directory.
+- `cat /etc/os-release` – Checked the installed operating system.
+- `free -h` – Checked memory usage.
+- `df -h` – Checked available disk space.
+
+## 5. Verifying AWS Access
+
+I used the AWS CLI command `aws sts get-caller-identity` to verify the identity associated with my EC2 session.
+
+The output confirmed that the instance was using my assigned IAM role.
+
+I also used AWS CLI commands to list and download objects from my S3 bucket as part of my IAM permission testing.
+
+## 6. Stopping the Instance
+
+After completing my practical exercises, I stopped the EC2 instance to reduce ongoing compute costs.
+
+## 7. What I Learned
+
+This exercise helped me understand how to launch and configure a Linux virtual server in AWS.
+
+I gained practical experience with EC2, Linux commands, SSH access, security groups, EBS storage and IAM roles.
